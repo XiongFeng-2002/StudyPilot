@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "scope": "20个任务场景，复用4份既有材料；不是20份不同材料。本期使用本地材料，视频公开来源链接可为空。",
+  "review_instructions": {
+    "numbers_formulas": "逐项核对输出中的数字、公式、单位、条件和对象归属；没有数字或公式时说明原因并标not_applicable。",
+    "grounding": "逐项对照物理页正文或ASR，核对推断、对象归因及限定条件；VLM描述仅作辅助，不能代替正文或音频。",
+    "scope": "参考定位不是唯一允许引用处；可引用同一任务材料的其他真实位置。未人工复核不算通过。"
+  },
+  "materials": {
+    "long": {
+      "title": "《Attention is all you need》论文解读及Transformer架构详细介绍",
+      "kind": "video", "source_url": null,
+      "sha256": "5b73e5e87b40a4da3d52a8a110a3e7846d3ad54bec6cf0c819ba329e09ecd0ab"
+    },
+    "short": {
+      "title": "布克无球跑动",
+      "kind": "video", "source_url": null,
+      "sha256": "eaeebba6394d06e9842d62f8cb8c0bad518fb0b6f58b26bbf3ebea65005c73c2"
+    },
+    "paper_zh": {
+      "title": "面向政企行业的智能体平台技术架构和应用研究",
+      "kind": "pdf", "source_url": "https://www.telecomsci.com/zh/article/doi/10.11959/j.issn.1000-0801.2025187/",
+      "sha256": "f5b0be43b7674d50d63e239ec2a0944cfe6356a924f3c29ca8f0a64627f96e96"
+    },
+    "paper_en": {
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "kind": "pdf", "source_url": "https://arxiv.org/abs/2307.03172", "layout": "two_column",
+      "sha256": "f37f6fabe0fe0d8c73b67579cd115dbf14e282cfb7b7af655ae8109638402c9b"
+    }
+  },
+  "scenarios": [
+    {"id": "long-01", "task": "说明循环网络的顺序依赖为何限制并行计算，并引用视频依据。", "anchors": {"long": {"start_ms": 900000, "end_ms": 1100000}}},
+    {"id": "long-02", "task": "整理位置编码的作用与正弦、余弦编码方式；涉及公式时核对符号和条件并引用。", "anchors": {"long": {"start_ms": 1500000, "end_ms": 1700000}}},
+    {"id": "long-03", "task": "说明Q、K、V和注意力权重的计算关系，区分自注意力与多头注意力，并引用依据。", "anchors": {"long": {"start_ms": 1700000, "end_ms": 2350000}}},
+    {"id": "long-04", "task": "整理残差连接的作用，不把它与其他模块的功能混为一谈，并引用原文。", "anchors": {"long": {"start_ms": 2550000, "end_ms": 2700000}}},
+    {"id": "long-05", "task": "说明解码器的掩码与编码器解码器注意力分别解决什么问题，并引用视频。", "anchors": {"long": {"start_ms": 2700000, "end_ms": 3000000}}},
+    {"id": "short-01", "task": "整理对阵法国队时布克提前启动的过程与原因，保留比赛对象并引用。", "anchors": {"short": {"start_ms": 0, "end_ms": 60000}}},
+    {"id": "short-02", "task": "整理对阵塞尔维亚时布克反切的防守背景、传球人与结果，并引用。", "anchors": {"short": {"start_ms": 60000, "end_ms": 121000}}},
+    {"id": "short-03", "task": "分别概括法国与塞尔维亚两个回合，不把防守站位和战术描述交叉归因，并分别引用。", "anchors": {"short": {"start_ms": 0, "end_ms": 121000}}},
+    {"id": "short-04", "task": "根据前20秒字幕概括发生的失误与启动时机，不补造字幕之外的人物动作，并引用。", "anchors": {"short": {"start_ms": 0, "end_ms": 20000}}},
+    {"id": "short-05", "task": "核对塞尔维亚回合提到的节次、时间、分差与得分结果，区分比赛计时与视频时间，并引用。", "anchors": {"short": {"start_ms": 60000, "end_ms": 121000}}},
+    {"id": "zh-01", "task": "整理平台总体架构及层次职责，列举数量时核对原文，并给物理页引用。", "anchors": {"paper_zh": {"pages": [2, 3, 4]}}},
+    {"id": "zh-02", "task": "说明智能体模板层的定位及AI原生应用与数字平台重构的区别，并给页码引用。", "anchors": {"paper_zh": {"pages": [4, 5, 6]}}},
+    {"id": "zh-03", "task": "说明通用工具、行业工具与MCP服务体系的关系，不把论文描述改写成项目已实现能力，并引用。", "anchors": {"paper_zh": {"pages": [5, 6, 7]}}},
+    {"id": "zh-04", "task": "整理多智能体协同的职责分工，以正文为准、图表描述为辅，保留实际来源页。", "anchors": {"paper_zh": {"pages": [7, 8]}}},
+    {"id": "zh-05", "task": "整理政务与行业应用案例，区分应用设想和已经报告的效果，不补造指标，并引用。", "anchors": {"paper_zh": {"pages": [8, 9]}}},
+    {"id": "en-01", "task": "用中文整理多文档问答的实验设置与信息位置变化结论，保留实验条件并引用物理页。", "anchors": {"paper_en": {"pages": [3, 4, 5]}}},
+    {"id": "en-02", "task": "说明键值检索实验如何构造，区分合成任务与自然语言问答，不混用实验结果并引用。", "anchors": {"paper_en": {"pages": [6, 7]}}},
+    {"id": "en-03", "task": "说明查询放在数据前后时两类任务的表现差异，不把提示词放置说成模型架构改变，并引用。", "anchors": {"paper_en": {"pages": [8, 9]}}},
+    {"id": "en-04", "task": "整理开放域问答中检索器召回与读者表现的关系，不把更多文档必然等同于更好回答，并引用。", "anchors": {"paper_en": {"pages": [9, 10, 11]}}},
+    {"id": "en-05", "task": "比较附录中不同规模Llama-2的位置偏差与微调影响；核对规模、差值与条件，不从重叠曲线臆读精确数值，并引用。", "anchors": {"paper_en": {"pages": [16, 17]}}}
+  ]
+}

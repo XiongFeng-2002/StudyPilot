@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "studypilot"
+version = "0.1.0"
+description = "StudyPilot · 学习助手 agent"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "StudyPilot contributors" }]
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31",
+    "openai>=3.0",
+    "mcp>=2.0",
+    "python-dotenv>=1.0",
+    "Pillow>=10.0",
+    "chromadb>=1.0,<2.0",
+    "jieba>=0.42.1,<0.43",
+    "PyYAML>=6,<7",
+    "jsonschema>=4.26,<5",
+    "referencing>=0.37,<1",
+    "pdfplumber>=0.11.9,<0.12",
+    "streamlit>=1.66,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "playwright>=1.64,<2"]
+
+[project.scripts]
+studypilot = "studypilot.cli:main"
+materials-mcp = "studypilot.mcp.materials:main"
+knowledge-mcp = "studypilot.mcp.knowledge:main"
+notes-mcp = "studypilot.mcp.notes:main"
+
+[tool.setuptools.packages.find]
+include = ["studypilot*"]
+
+[tool.setuptools.package-data]
+"studypilot.agent" = ["prompts/*.json"]
+"studypilot.skills" = ["*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+# 受限的 Windows 桌面沙箱可能无法清理 .pytest_cache；禁用缓存 provider 可避免
+# Access denied 告警。正常环境可按需移除本行，以恢复 --lf / --ff。
+addopts = "-p no:cacheprovider"

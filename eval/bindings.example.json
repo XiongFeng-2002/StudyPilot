@@ -1,0 +1,6 @@
+{
+  "long": {"db": "../var/offline/videos.sqlite", "material_id": 1},
+  "short": {"db": "../var/offline/videos.sqlite", "material_id": 2},
+  "paper_zh": {"db": "../var/offline/papers.sqlite", "material_id": 1},
+  "paper_en": {"db": "../var/offline/papers.sqlite", "material_id": 2}
+}
